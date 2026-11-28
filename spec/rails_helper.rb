@@ -70,6 +70,23 @@ RSpec.configure do |config|
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!
 
+  # Chrome 158+ rejects origin: "*" in Capybara 3.40's Storage.clearDataForOrigin during reset!.
+  config.before(:each, type: :system) do
+    next if defined?(@chrome_reset_patched) && @chrome_reset_patched
+
+    @chrome_reset_patched = true
+    require "capybara/selenium/driver_specializations/chrome_driver"
+    Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+      def execute_cdp(cmd, **params)
+        super
+      rescue Selenium::WebDriver::Error::InvalidArgumentError
+        raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+        delete_all_cookies
+      end
+    end)
+  end
+
   # Tests never call the real AI, even if a key is set locally.
   config.around do |example|
     key = ENV.delete("ANTHROPIC_API_KEY")
