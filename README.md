@@ -4,6 +4,7 @@ A dating web app where you never browse alone: every user gets an AI companion t
 
 - **Live app:** https://wingmain-427a5124258b.herokuapp.com
 - **Product Backlog:** [GitHub Projects board](https://github.com/orgs/tamu-edu-students/projects/207) · [Burnup charts](https://github.com/orgs/tamu-edu-students/projects/207/insights)
+- **Final demo:** [Demo requirements checklist](docs/final_demo_checklist.md)
 - **Team:** Colin Bakker, Jason Atkins, Christopher Parker, Zachary Williams, Can Ercan, Sugam Mishra
 
 ---
