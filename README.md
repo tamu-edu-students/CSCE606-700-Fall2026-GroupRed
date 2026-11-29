@@ -4,6 +4,7 @@ A dating web app where you never browse alone: every user gets an AI companion t
 
 - **Live app:** https://wingmain-427a5124258b.herokuapp.com
 - **Product Backlog:** [GitHub Projects board](https://github.com/orgs/tamu-edu-students/projects/207) · [Burnup charts](https://github.com/orgs/tamu-edu-students/projects/207/insights)
+- **Final demo:** [Demo requirements checklist](docs/final_demo_checklist.md)
 - **Team:** Colin Bakker, Jason Atkins, Christopher Parker, Zachary Williams, Can Ercan, Sugam Mishra
 
 ---
@@ -44,7 +45,7 @@ bin/rails server
 
 Open http://localhost:3000.
 
-**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
+**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Ada Byte has already liked Peter, so liking her on Discover shows "It's a match!" (reseed to reset it). Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
 
 **AI companion locally:** set `ANTHROPIC_API_KEY` to get real AI replies. Without it, the companion shows a friendly fallback message and everything else works. The test suites always remove this key, so tests never call the real API.
 
@@ -115,111 +116,37 @@ After every `git pull`, run `bundle install` and `bin/rails db:migrate` to pick 
 
 ## Architecture
 
-### System diagram
-
-```mermaid
-flowchart TB
-  Browser["User's browser<br/>(HTML forms, no JS required)"] -->|HTTPS| Rails["Rails 8.1 app<br/>(Puma on Heroku)"]
-  Rails --> DB[("Heroku Postgres")]
-  Rails -->|CompanionService| AI["Anthropic API"]
-  Dev["Developer"] -->|pull request| GitHub["GitHub"]
-  GitHub --> CI["GitHub Actions<br/>RSpec · Cucumber · RuboCop · coverage"]
-  CI -->|passes on main| Heroku["Heroku auto-deploy"]
-  Heroku --> Rails
-```
-
-### Database diagram (current schema)
-
-```mermaid
-erDiagram
-  USERS ||--o| PROFILES : "has one"
-  USERS ||--|| COMPANIONS : "has one"
-  USERS ||--o{ BLOCKS : "blocks (blocker)"
-  USERS ||--o{ BLOCKS : "is blocked (blocked)"
-  PROFILES ||--o{ SWIPES : "swipes (swiper)"
-  PROFILES ||--o{ SWIPES : "is swiped on (prospect)"
-  PROFILES ||--o{ MATCHES : "profile_1"
-  PROFILES ||--o{ MATCHES : "profile_2"
-  MATCHES ||--o{ MESSAGES : "has"
-  PROFILES ||--o{ MESSAGES : "sends (sender)"
-  COMPANIONS ||--o{ COMPANION_MESSAGES : "says / hears"
-  PROFILES ||--o{ COMPANION_MESSAGES : "is discussed in"
-
-  USERS {
-    bigint id PK
-    string email "unique"
-    string encrypted_password
-    date date_of_birth "18+"
-    string role "user or admin"
-    datetime suspended_at
-  }
-  PROFILES {
-    bigint id PK
-    bigint user_id FK "unique"
-    string display_name
-    text bio
-    text ideal_first_date
-    text perfect_weekend
-    text interests
-    string gender
-    string interested_in
-    integer age_min
-    integer age_max
-  }
-  COMPANIONS {
-    bigint id PK
-    bigint user_id FK "unique"
-    string name
-    string personality
-    text memory_summary
-    text greeting
-  }
-  COMPANION_MESSAGES {
-    bigint id PK
-    bigint companion_id FK
-    bigint profile_id FK
-    string role "user or companion"
-    text body
-  }
-  SWIPES {
-    bigint id PK
-    bigint swiper_id FK
-    bigint prospect_id FK
-    boolean liked
-  }
-  MATCHES {
-    bigint id PK
-    bigint profile_1_id FK
-    bigint profile_2_id FK
-  }
-  MESSAGES {
-    bigint id PK
-    bigint match_id FK
-    bigint sender_id FK
-    text body
-  }
-  BLOCKS {
-    bigint id PK
-    bigint blocker_id FK
-    bigint blocked_id FK
-  }
-```
+- [System architecture](docs/architecture.md): runtime diagram, application components, AI requests, photo storage and deployment.
+- [Data model](docs/data-model.md): database diagrams, relationships, constraints and important state fields.
+- [Live user-guide check](docs/user-guide-check.md): November 25 walkthrough, findings and verification limits.
 
 ### Key classes
 
 | Class | Responsibility |
 | --- | --- |
-| `User` | Devise account (18+); owns a profile and companion; block helpers (`blocked_with?`, `User.not_blocked_with`) |
-| `Profile` | Dating profile and preferences, with validations (name ≤ 40, bio ≤ 500, ages ≥ 18) |
-| `Swipe` | One profile liking or passing on another; one swipe per pair, never yourself |
-| `Match` | Created when two profiles like each other; one per pair |
-| `Message` | A message between the two people in a match (1–1000 characters); only someone in the match can send one |
-| `Companion` | The user's AI companion; created at sign-up; name and personality are customizable; 20 chat messages per day |
-| `CompanionMessage` | The companion's reaction to a profile and the chat about it |
-| `CompanionService` | Calls the AI for greetings, profile reactions, feedback, openers, and chats. Conversation reply suggestions also use the latest 10 match messages. Account email and birth-date fields are excluded; requests have a 10-second timeout, and callers show a fallback on API errors. |
-| `Block` | One user blocking another; blocks apply both ways |
+| `User` | Devise account with an age requirement, admin role, suspension state and block relationships. |
+| `Profile` | Dating profile, preferences, optional prompts and interests, photo attachment and paused state. |
+| `Swipe` | A like or pass from one profile to another; prevents duplicate pairs and self-swipes. |
+| `Match` | Connects two matched profiles and owns their conversation messages. |
+| `Message` | A validated message from a match participant, with a 1,000-character limit and seen state. |
+| `Companion` | Stores the user's companion settings and cached greeting and weekly recap; checks the daily allowance through message history. |
+| `CompanionMessage` | Stores user requests and companion responses associated with a profile. |
+| `CompanionService` | Builds AI context and handles greetings, reactions, chat, openers, feedback, reply suggestions and weekly recaps. |
+| `Block` | Records one account blocking another; access checks consider blocks in either direction. |
+| `Report` | Stores a user's report about an account or companion message, with an open, resolved or dismissed status. |
+
+### Architecture decision records
+
+- [ADR 0001: Route all AI calls through CompanionService](docs/adr/0001-route-ai-calls-through-companion-service.md)
+- [ADR 0002: Server-rendered pages that work without JavaScript](docs/adr/0002-server-rendered-pages-without-javascript.md)
+- [ADR 0003: Enforce coverage per test suite in CI](docs/adr/0003-enforce-coverage-per-suite-in-ci.md)
+- [ADR 0004: Store profile photos with Active Storage and S3](docs/adr/0004-store-profile-photos-with-active-storage-and-s3.md)
+- [ADR 0005: Keep AI suggestions as editable drafts](docs/adr/0005-keep-ai-suggestions-as-editable-drafts.md)
+- [ADR 0006: Use matches for conversations and unread state](docs/adr/0006-use-matches-for-conversations-and-unread-state.md)
+- [ADR 0007: Pause profiles without deleting their data](docs/adr/0007-pause-profiles-without-deleting-data.md)
 
 ---
+
 
 # User Guide
 
@@ -240,7 +167,7 @@ Returning users click **Sign in** in the header. When you're signed in, the head
 - **Prompts and interests:** optionally answer "Ideal first date" and "A perfect weekend," and list your interests. Each field allows up to 500 characters.
 - Filled-in answers appear on your profile, other people's view of your profile, and swipe-history profile popups. Your companion also receives them for reactions, conversation starters, chat, and profile feedback.
 - **Get feedback** by clicking **What do you think?** on your profile; your companion gives honest tips on improving it.
-- **Delete it** with **Delete profile** and confirm. Your account stays, so you can create a new profile later.
+- **Delete it** with **Delete profile** and confirm on the next page. Your account stays, so you can create a new profile later.
 - **Pause it** with **Pause profile** on your profile page when you want a break. While paused, you're hidden from Discover, and your matches and conversations stay. Click **Unpause profile** to show up again.
 
 ## Swiping through profiles
@@ -250,8 +177,8 @@ Click **Discover** (`/swipes`). You'll see one profile at a time, chosen to fit 
 - Click **Like** or **Pass** to move to the next profile.
 - When you and someone both like each other, you'll see **"It's a match!"**
 - When there's no one left, the page says **No more profiles available.**
-- Made a mistake? Click **Undo Last Swipe** and confirm; that profile comes back. If the swipe had made a match, the match and its conversation are deleted for both of you. With JavaScript on, you're warned first.
-- Click **View Swipe History** to see everyone you've liked and passed on. Click **View** to see their profile, or **Change Decision** to switch a like to a pass (or the other way around). Changing a like to a pass on someone you matched with unmatches you and deletes the conversation; with JavaScript on, you're warned first.
+- Made a mistake? Click **Undo Last Swipe**; that profile comes back. If the swipe had made a match, a warning page explains that the match and its conversation will be deleted for both of you, and you click **Undo Last Swipe** again to confirm or **Cancel**.
+- Click **View Swipe History** to see everyone you've liked and passed on. Click **View** to see their profile, or **Change Decision** to switch a like to a pass (or the other way around). Changing a like to a pass on someone you matched with opens a warning page first, because it unmatches you and deletes the conversation.
 - You can't swipe on yourself, on someone twice, or on a banned user; the page tells you why.
 
 ## Your AI companion
@@ -288,7 +215,7 @@ To end a match, click **Unmatch** on the conversation page. A warning explains t
 ## Viewing, blocking and reporting people
 
 - Each person has a profile page at `/people/<id>`, reachable with **View &lt;name&gt;'s profile** on Discover, Matches and conversations.
-- Click **Block &lt;their name&gt;** on their profile and confirm. Blocking works both ways: neither of you can see the other's profile, swipe on each other, or appear in each other's matches.
+- Click **Block &lt;their name&gt;** on their profile and confirm on the next page. Blocking works both ways: neither of you can see the other's profile, swipe on each other, or appear in each other's matches.
 - Manage blocks at **Account → Blocked people**, where you can **Unblock** anyone.
 - Click **Report &lt;their name&gt;** on their profile, give a reason (up to 500 characters), and click **Submit report**. You can't report yourself.
 - See what you've reported, and its status, at **Account → My reports**.

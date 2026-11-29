@@ -72,5 +72,11 @@ RSpec.describe "People", type: :request do
       get person_path(id: 0)
       expect(flash[:alert]).to eq("That profile isn't available.")
     end
+
+    it "hides the profile of a banned person" do
+      alex.update!(suspended_at: Time.current)
+      get person_path(alex)
+      expect(response).to redirect_to(root_path)
+    end
   end
 end
