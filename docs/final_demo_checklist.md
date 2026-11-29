@@ -2,7 +2,7 @@
 
 Requirements from the Presentation and Demonstration assignment, with what we'll show for each, who owns it, and the result of our team walkthrough on Nov 30 – Dec 1. Everyone tests against this list.
 
-**Walk through instructions**
+**Walkthrough instructions**
 - Run the demo on the live app (https://wingmain-427a5124258b.herokuapp.com)
 - Owner runs through **What we'll demonstrate** column.
 - Fill in **Result** (Pass or Fail) and a short **Note** if something is wrong/need a fix.
@@ -11,7 +11,7 @@ Requirements from the Presentation and Demonstration assignment, with what we'll
 
 The problem: dating apps leave you browsing alone, and starting conversations is hard. Our objective is an AI companion that reacts to profiles, talks them through with you, and helps you start and keep conversations going, inside a dating app that is safe to use.
 
-Included 6 features to solve this problem, we can pick best 4 for demo
+Six features address this problem; we'll pick the best four for the demo
 
 | # | Feature | What we'll demonstrate | How it addresses the objectives | Owner | Result | Note |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,9 +28,10 @@ Included 6 features to solve this problem, we can pick best 4 for demo
 | --- | --- | --- | --- | --- | --- |
 | Q1 | Accessibility | The axe checks pass on the signed-in pages, and a keyboard-only run through sign-in -> Discover -> message works with visible focus | Zachary | | |
 | Q2 | Responsive design | The demo flow at phone, tablet and desktop widths in Chrome, Safari and Firefox | Zachary | | |
-| Q3 | Navigation | The header, the **Account** menu and the home page, and the message when you open a page you aren't allowed to see | Zachary | | |
-| Q4 | Performance | Discover, Matches and Conversations load quickly on the live app, and AI response caching | Colin | | |
-| Q5 | Works with JavaScript disabled | With JavaScript off in DevTools, sign in, swipe, open a match and send a message | Zachary | | |
+| Q3 | Navigation | The header, the **Account** menu and the home page, and the message when you open a page you aren't allowed to see | Christopher | | |
+| Q4 | Performance | Discover, Matches and Conversations load quickly on the live app, and AI response caching, N+1 fix #151 | Sugam | | |
+| Q5 | Works with JavaScript disabled | With JavaScript off in DevTools, sign in, swipe, open a match and send a message | Sugam | | |
+| Q6 | Full demo flow on clean demo data | Reseed, then run the whole demo as Peter | Jason | | |
 
 ## 3. How users and data are protected
 
@@ -42,4 +43,6 @@ Included 6 features to solve this problem, we can pick best 4 for demo
 | P4 | Bans | The admin bans a reported user, and that user can no longer sign in | Colin | | |
 | P5 | Secrets in config vars | API keys and the master key live only in Heroku config vars | Jason | | |
 | P6 | Data sent to the AI | `CompanionService` never sends email or date of birth | Can | | |
+| P7 | Reporting | Report a message, admin sees it quoted on the dashboard | Colin | | |
+| P8 | HTTPS | Requires HTTPS | Colin | | |
 
