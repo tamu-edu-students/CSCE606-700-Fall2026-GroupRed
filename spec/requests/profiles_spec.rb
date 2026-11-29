@@ -89,13 +89,12 @@ RSpec.describe "Profiles", type: :request do
 
       expect(response.body).to include("Your profile is paused")
     end
-    
+
     it "does not show paused note when profile is live" do
       get profile_path
 
       expect(response.body).not_to include("Your profile is paused")
     end
-    
 
     it "redirects new to the edit form" do
       get new_profile_path
