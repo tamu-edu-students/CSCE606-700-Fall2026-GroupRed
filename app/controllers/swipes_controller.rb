@@ -106,7 +106,9 @@ class SwipesController < ApplicationController
   end
 
   def change_decision
-    swipe = Swipe.find_by(id: params[:swipe_id], swiper_id: @profile.id)
+    swipe = Swipe.joins(prospect: :user)
+                  .merge(User.not_blocked_with(@profile.user))
+                  .find_by(id: params[:swipe_id], swiper_id: @profile.id)
     decision = params[:new_decision]
 
     if swipe && %w[like dislike].include?(decision)

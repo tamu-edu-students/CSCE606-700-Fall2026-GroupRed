@@ -531,5 +531,17 @@ end
       expect(flash[:alert]).to eq("Swipe not found.")
       expect(response.body).not_to include("Taylor")
     end
+
+    it "won't change decision on a blocked person" do
+      create_match
+      create(:block, blocker: user, blocked: prospect.user)
+
+      post change_decision_swipes_path(swipe_id: swipe.id)
+
+      expect(response).to redirect_to(history_index_path)
+      expect(flash[:alert]).to eq("Swipe not found.")
+      expect(swipe.reload.liked).to be(true)
+      expect(response.body).not_to include("Taylor")
+    end
   end
 end
