@@ -21,6 +21,14 @@ RSpec.describe "Admin moderation", type: :request do
       expect(flash[:alert]).to eq("You need to sign in or sign up before continuing.")
       expect(alex.reload).not_to be_suspended
     end
+
+    it "can't suspend anyone" do
+      patch suspend_admin_user_path(alex)
+
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to eq("You need to sign in or sign up before continuing.")
+      expect(alex.reload).not_to be_suspended
+    end
   end
 
   context "as an admin" do
