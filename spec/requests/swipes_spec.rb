@@ -28,6 +28,17 @@ RSpec.describe "Swipes", type: :request do
     expect(response).to redirect_to(new_user_session_path)
   end
 
+  it "does not change another users swipe" do
+    other = create(:profile)
+    swipe = create(:swipe, swiper: other, prospect: create(:profile), liked: false)
+
+    post change_decision_swipes_path, params: { swipe_id: swipe.id, new_decision: "like" }
+
+    expect(response).to redirect_to(history_index_path)
+    expect(flash[:alert]).to eq("Swipe not found.")
+    expect(swipe.reload.liked).to be(false)
+  end
+
   it "shows swipe history" do
     prospect = create(
       :profile,
