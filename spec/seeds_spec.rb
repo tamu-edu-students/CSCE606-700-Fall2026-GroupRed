@@ -85,4 +85,13 @@ RSpec.describe "db/seeds.rb" do
     expect(real_user.profile.reload.display_name).to eq("Real Person")
     expect(real_user.profile).to be_paused
   end
+
+  it "leaves Peter a like from Ada to turn into a live match" do
+    run_seeds
+    peter = demo_profile("Peter Parker")
+    ada = demo_profile("Ada Byte")
+    expect(Swipe.find_by(swiper: ada, prospect: peter)).to be_liked
+    expect(Swipe.find_by(swiper: peter, prospect: ada)).to be_nil
+    expect(Match.between(peter, ada)).to be_empty
+  end
 end
