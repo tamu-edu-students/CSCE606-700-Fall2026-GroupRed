@@ -8,7 +8,7 @@ class PeopleController < ApplicationController
     return redirect_to profile_path if @person == current_user
 
     # Same message for missing and blocked profiles
-    if @person&.profile.nil? || current_user.blocked_with?(@person)
+    if @person&.profile.nil? || @person.suspended? || current_user.blocked_with?(@person)
       redirect_to root_path, alert: NOT_AVAILABLE
     end
   end
