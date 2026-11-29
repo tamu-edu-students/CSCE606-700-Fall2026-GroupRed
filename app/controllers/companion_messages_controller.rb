@@ -5,6 +5,7 @@ class CompanionMessagesController < ApplicationController
     profile = Profile.joins(:user)
                      .merge(User.not_blocked_with(current_user))
                      .where.not(user: current_user)
+                     .where(users: { suspended_at: nil })
                      .find_by(id: params[:profile_id])
     return redirect_to swipes_path, alert: "That profile isn't available." unless profile
 

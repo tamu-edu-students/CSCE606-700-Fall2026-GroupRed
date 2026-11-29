@@ -164,6 +164,10 @@ Given('the other user is paused') do
   @other_profile.update!(paused: true)
 end
 
+Given("the other user is unpaused") do
+  @other_profile.update!(paused: false)
+end
+
 Given("I have already swiped on the other profile") do
   Swipe.create!(swiper: @first_profile, prospect: @other_profile, liked: true)
 end

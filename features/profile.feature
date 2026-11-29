@@ -75,6 +75,7 @@ Feature: Create, view and edit my profile
         When I visit my profile page
         And I pause my profile
         And my profile should be paused
+        Then I should see "Your profile is paused"
     
     Scenario: Unpause my profile
         Given a user with email "sam@example.com" exists
@@ -85,3 +86,4 @@ Feature: Create, view and edit my profile
         When I visit my profile page
         And I unpause my profile
         And my profile should not be paused
+        Then I should not see "Your profile is paused"
