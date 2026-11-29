@@ -66,8 +66,8 @@ class SwipesController < ApplicationController
 
   def history
     @swipes = Swipe.where(swiper_id: @profile.id).order(created_at: :desc)
-    # Unsure no blocked users don't show up in history, but this is a good safety check.
-    @swipes = @swipes.joins(prospect: :user).merge(User.not_blocked_with(@profile.user))
+    # Ensure blocked and paused users don't show up in history.
+    @swipes = @swipes.joins(prospect: :user).merge(User.not_blocked_with(@profile.user)).where(profiles: { paused: false })
     @matched_prospect_ids = Match.involving(@profile).pluck(:profile_1_id, :profile_2_id)
                                  .flatten.uniq - [ @profile.id ]
   end

@@ -141,3 +141,16 @@ Feature: Swipe on other profiles
         When I attempt to swipe on the other profile
         Then I should see "That profile isn't available."
         And no swipe should be added
+    
+    Scenario: A paused user is hidden from my swipe history until they unpause
+        Given two compatible profiles exist
+        And I have already swiped on the other profile
+        And the other user is paused
+        And I am logged in as "sam@example.com"
+        When I visit the swipe page
+        And I visit my swipe history
+        Then I should not see "Taylor"
+        Given the other user is unpaused
+        When I visit the swipe page
+        And I visit my swipe history
+        Then I should see "Taylor"

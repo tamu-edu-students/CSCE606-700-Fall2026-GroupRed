@@ -428,5 +428,25 @@ RSpec.describe CompanionService do
       expect(first_recap).to eq(second_recap)
       expect(described_class).to have_received(:ask).once
     end
+
+    it "leaves out matches with blocked or banned people" do
+      blocked = create(:profile, display_name: "Blocked Bob")
+      banned = create(:profile, display_name: "Banned Ben", user: create(:user, suspended_at: Time.current))
+
+      [ blocked, banned ].each do |other|
+        match = create(:match, profile_1: profile, profile_2: other, created_at: 2.days.ago)
+        create(:message, match: match, sender: other, created_at: 1.day.ago)
+      end
+      create(:block, blocker: user, blocked: blocked.user)
+
+      allow(described_class).to receive(:ask).and_return("Quiet week.")
+
+      described_class.weekly_recap(companion, profile)
+
+      expect(described_class).to have_received(:ask) do |_companion, prompt|
+        expect(prompt).not_to include("Blocked Bob")
+        expect(prompt).not_to include("Banned Ben")
+      end
+    end
   end
 end

@@ -5,6 +5,10 @@
 
   <%= render "profiles/photo", profile: @profile %>
 
+  <% if @profile.paused? %>
+    <p>Your profile is paused.</p>
+  <% end %>
+
   <p><%= @profile.age %> years old</p>
 
   <dl>

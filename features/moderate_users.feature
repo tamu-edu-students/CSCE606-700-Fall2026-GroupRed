@@ -68,7 +68,7 @@ Feature: Moderate users
   Scenario: Admin dashboard is searchable by name
     Given I am signed in as an administrator
     When I visit "/admin"
-    And I fill in "Search users by name" with "Colin"
+    And I fill in "Search users by name or email" with "Colin"
     And I press "Search"
     Then I should see "Colin"
     And I should not see "Francis"
@@ -77,7 +77,7 @@ Feature: Moderate users
   Scenario: Admin dashboard is searchable by email
     Given I am signed in as an administrator
     When I visit "/admin"
-    And I fill in "Search users by name" with "colin@example.com"
+    And I fill in "Search users by name or email" with "colin@example.com"
     And I press "Search"
     Then I should see "Colin"
     And I should not see "Francis"
