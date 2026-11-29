@@ -240,7 +240,7 @@ Returning users click **Sign in** in the header. When you're signed in, the head
 - **Prompts and interests:** optionally answer "Ideal first date" and "A perfect weekend," and list your interests. Each field allows up to 500 characters.
 - Filled-in answers appear on your profile, other people's view of your profile, and swipe-history profile popups. Your companion also receives them for reactions, conversation starters, chat, and profile feedback.
 - **Get feedback** by clicking **What do you think?** on your profile; your companion gives honest tips on improving it.
-- **Delete it** with **Delete profile** and confirm. Your account stays, so you can create a new profile later.
+- **Delete it** with **Delete profile** and confirm on the next page. Your account stays, so you can create a new profile later.
 - **Pause it** with **Pause profile** on your profile page when you want a break. While paused, you're hidden from Discover, and your matches and conversations stay. Click **Unpause profile** to show up again.
 
 ## Swiping through profiles
@@ -250,8 +250,8 @@ Click **Discover** (`/swipes`). You'll see one profile at a time, chosen to fit 
 - Click **Like** or **Pass** to move to the next profile.
 - When you and someone both like each other, you'll see **"It's a match!"**
 - When there's no one left, the page says **No more profiles available.**
-- Made a mistake? Click **Undo Last Swipe** and confirm; that profile comes back. If the swipe had made a match, the match and its conversation are deleted for both of you. With JavaScript on, you're warned first.
-- Click **View Swipe History** to see everyone you've liked and passed on. Click **View** to see their profile, or **Change Decision** to switch a like to a pass (or the other way around). Changing a like to a pass on someone you matched with unmatches you and deletes the conversation; with JavaScript on, you're warned first.
+- Made a mistake? Click **Undo Last Swipe**; that profile comes back. If the swipe had made a match, a warning page explains that the match and its conversation will be deleted for both of you, and you click **Undo Last Swipe** again to confirm or **Cancel**.
+- Click **View Swipe History** to see everyone you've liked and passed on. Click **View** to see their profile, or **Change Decision** to switch a like to a pass (or the other way around). Changing a like to a pass on someone you matched with opens a warning page first, because it unmatches you and deletes the conversation.
 - You can't swipe on yourself, on someone twice, or on a banned user; the page tells you why.
 
 ## Your AI companion
@@ -288,7 +288,7 @@ To end a match, click **Unmatch** on the conversation page. A warning explains t
 ## Viewing, blocking and reporting people
 
 - Each person has a profile page at `/people/<id>`, reachable with **View &lt;name&gt;'s profile** on Discover, Matches and conversations.
-- Click **Block &lt;their name&gt;** on their profile and confirm. Blocking works both ways: neither of you can see the other's profile, swipe on each other, or appear in each other's matches.
+- Click **Block &lt;their name&gt;** on their profile and confirm on the next page. Blocking works both ways: neither of you can see the other's profile, swipe on each other, or appear in each other's matches.
 - Manage blocks at **Account → Blocked people**, where you can **Unblock** anyone.
 - Click **Report &lt;their name&gt;** on their profile, give a reason (up to 500 characters), and click **Submit report**. You can't report yourself.
 - See what you've reported, and its status, at **Account → My reports**.
