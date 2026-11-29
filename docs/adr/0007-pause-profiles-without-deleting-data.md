@@ -22,7 +22,7 @@ Pausing preserves the profile and its associated data. It does not change the ac
 - The new-swipe action also rejects a paused target, including a directly submitted request.
 - Existing matches and conversations remain available, subject to their normal access checks.
 - Swipe history hides paused profiles while paused and shows them again after unpausing.
-- The owners profile page shows a visible "Your profile is paused" note while paused.
+- The owner's profile page shows a visible "Your profile is paused" note while paused.
 - Direct profile pages do not currently filter profiles by their paused state.
 
 ## Consequences
