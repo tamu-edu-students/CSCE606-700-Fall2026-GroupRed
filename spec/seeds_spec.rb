@@ -94,4 +94,18 @@ RSpec.describe "db/seeds.rb" do
     expect(Swipe.find_by(swiper: peter, prospect: ada)).to be_nil
     expect(Match.between(peter, ada)).to be_empty
   end
+
+  it "resets Peter's swipe on Ada and their match when run again" do
+    run_seeds
+    peter = demo_profile("Peter Parker")
+    ada = demo_profile("Ada Byte")
+    Swipe.create!(swiper: peter, prospect: ada, liked: true)
+    ids = [ peter.id, ada.id ].sort
+    Match.create!(profile_1_id: ids[0], profile_2_id: ids[1])
+
+    run_seeds
+    expect(Swipe.find_by(swiper: peter, prospect: ada)).to be_nil
+    expect(Match.between(peter, ada)).to be_empty
+    expect(Swipe.find_by(swiper: ada, prospect: peter)).to be_liked
+  end
 end

@@ -199,6 +199,13 @@ end
   end
 end
 
+# Reset the live-match demo: Peter hasn't swiped on Ada yet, so liking her
+# on Discover shows "It's a match!" (this undoes any earlier rehearsal).
+peter = created_profiles["Peter Parker"]
+ada = created_profiles["Ada Byte"]
+Swipe.where(swiper: peter, prospect: ada).destroy_all
+Match.between(peter, ada).destroy_all
+
 seed_match = lambda do |profile_a, profile_b|
   ids = [ profile_a.id, profile_b.id ].sort
   Match.find_or_create_by!(profile_1_id: ids[0], profile_2_id: ids[1])
