@@ -34,6 +34,19 @@ begin
 rescue ActiveRecord::PendingMigrationError => e
   abort e.to_s.strip
 end
+# Chrome 158+ rejects origin: "*" in Capybara 3.40's Storage.clearDataForOrigin during reset!.
+# Remove once Capybara ships a fix.
+require "capybara/selenium/driver_specializations/chrome_driver"
+Capybara::Selenium::Driver::ChromeDriver.prepend(Module.new do
+  def execute_cdp(cmd, **params)
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    delete_all_cookies
+  end
+end)
+
 RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include FactoryBot::Syntax::Methods
