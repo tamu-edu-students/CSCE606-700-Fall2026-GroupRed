@@ -70,6 +70,14 @@ RSpec.describe "Companion messages", type: :request do
       expect(CompanionMessage.count).to eq(0)
     end
 
+    it "rejects a banned person's profile" do
+      profile.user.update!(suspended_at: Time.current)
+      expect(CompanionService).not_to receive(:ask)
+      send_message("Hi")
+      expect(flash[:alert]).to eq("That profile isn't available.")
+      expect(CompanionMessage.count).to eq(0)
+    end
+
     it "stops at the daily limit" do
       Companion::DAILY_MESSAGE_LIMIT.times do
         companion.companion_messages.create!(profile: profile, role: "user", body: "Hi")
