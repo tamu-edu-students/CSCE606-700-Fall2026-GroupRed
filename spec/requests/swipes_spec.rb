@@ -33,6 +33,19 @@ RSpec.describe "Swipes", type: :request do
     expect(response.body).to include("History Prospect")
   end
 
+  it "hides paused person from swipe history" do
+    prospect = create(:profile, display_name: "Paused McGee", gender: "Woman", interested_in: "Men")
+    create(:swipe, swiper: profile, prospect: prospect, liked: true)
+
+    prospect.update!(paused: true)
+    get history_index_path
+    expect(response.body).not_to include("Paused McGee")
+
+    prospect.update!(paused: false)
+    get history_index_path
+    expect(response.body).to include("Paused McGee")
+  end
+
   it "reports when there is no previous swipe to undo" do
     post undo_swipes_path
 
