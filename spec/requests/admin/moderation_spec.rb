@@ -13,6 +13,24 @@ RSpec.describe "Admin moderation", type: :request do
     create(:profile, user: colin, display_name: "Colin")
   end
 
+  context "when signed out" do
+    it "can't ban anyone" do
+      patch ban_admin_report_path(report)
+
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to eq("You need to sign in or sign up before continuing.")
+      expect(alex.reload).not_to be_suspended
+    end
+
+    it "can't suspend anyone" do
+      patch suspend_admin_user_path(alex)
+
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:alert]).to eq("You need to sign in or sign up before continuing.")
+      expect(alex.reload).not_to be_suspended
+    end
+  end
+
   context "as an admin" do
     before { sign_in admin }
 
@@ -124,6 +142,22 @@ RSpec.describe "Admin moderation", type: :request do
       expect(response).to redirect_to(matches_path)
       expect(flash[:alert]).to eq(ApplicationController::UNAUTHORIZED_ALERT)
       expect(alex.reload).not_to be_suspended
+    end
+
+    it "can't suspend anyone" do
+      patch suspend_admin_user_path(alex)
+
+      expect(response).to redirect_to(matches_path)
+      expect(flash[:alert]).to eq(ApplicationController::UNAUTHORIZED_ALERT)
+      expect(alex.reload).not_to be_suspended
+    end
+
+    it "can't dismiss reports" do
+      patch dismiss_admin_report_path(report)
+
+      expect(response).to redirect_to(matches_path)
+      expect(flash[:alert]).to eq(ApplicationController::UNAUTHORIZED_ALERT)
+      expect(report.reload.status).not_to eq("dismissed")
     end
 
     it "can't pardon anyone" do

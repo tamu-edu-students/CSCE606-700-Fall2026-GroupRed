@@ -45,7 +45,7 @@ bin/rails server
 
 Open http://localhost:3000.
 
-**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
+**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Ada Byte has already liked Peter, so liking her on Discover shows "It's a match!" (reseed to reset it). Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
 
 **AI companion locally:** set `ANTHROPIC_API_KEY` to get real AI replies. Without it, the companion shows a friendly fallback message and everything else works. The test suites always remove this key, so tests never call the real API.
 

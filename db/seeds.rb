@@ -187,6 +187,7 @@ end
   [ "Peter Parker", "Ella Vator", false ],
   [ "Peter Parker", "Kara Zor-El", true ],
   [ "Peter Parker", "Cara Mel", true ],
+  [ "Ada Byte", "Peter Parker", true ],
   [ "Selina Kyle", "Peter Parker", true ],
   [ "Selina Kyle", "John Deere", false ],
   [ "Kara Zor-El", "Peter Parker", true ],
@@ -197,6 +198,13 @@ end
     swipe.liked = liked
   end
 end
+
+# Reset the live-match demo: Peter hasn't swiped on Ada yet, so liking her
+# on Discover shows "It's a match!" (this undoes any earlier rehearsal).
+peter = created_profiles["Peter Parker"]
+ada = created_profiles["Ada Byte"]
+Swipe.where(swiper: peter, prospect: ada).destroy_all
+Match.between(peter, ada).destroy_all
 
 seed_match = lambda do |profile_a, profile_b|
   ids = [ profile_a.id, profile_b.id ].sort

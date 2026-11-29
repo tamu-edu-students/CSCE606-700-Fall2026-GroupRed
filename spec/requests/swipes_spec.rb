@@ -17,6 +17,45 @@ RSpec.describe "Swipes", type: :request do
 
   before { sign_in user }
 
+  it "does not record a swipe for a signed out visitor" do
+    sign_out user
+    prospect = create(:profile, gender: "Woman", interested_in: "Men")
+
+    expect {
+      post swipes_path, params: { prospect_id: prospect.id, action_type: "like" }
+    }.not_to change(Swipe, :count)
+
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
+  it "does not change another users swipe" do
+    other = create(:profile)
+    swipe = create(:swipe, swiper: other, prospect: create(:profile), liked: false)
+
+    post change_decision_swipes_path, params: { swipe_id: swipe.id, new_decision: "like" }
+
+    expect(response).to redirect_to(history_index_path)
+    expect(flash[:alert]).to eq("Swipe not found.")
+    expect(swipe.reload.liked).to be(false)
+  end
+
+  it "does not allow a user to swipe on someone they blocked" do
+    prospect = create(
+      :profile,
+      user: create(:user, date_of_birth: 26.years.ago.to_date),
+      gender: "Woman",
+      interested_in: "Men"
+    )
+    create(:block, blocker: user, blocked: prospect.user)
+
+    expect {
+      post swipes_path, params: { prospect_id: prospect.id, action_type: "like" }
+    }.not_to change(Swipe, :count)
+
+    expect(response).to redirect_to(swipes_path)
+    expect(flash[:alert]).to eq("That profile is unavailable.")
+  end
+
   it "shows swipe history" do
     prospect = create(
       :profile,
@@ -503,6 +542,18 @@ end
 
       expect(response).to redirect_to(history_index_path)
       expect(flash[:alert]).to eq("Swipe not found.")
+      expect(response.body).not_to include("Taylor")
+    end
+
+    it "won't change decision on a blocked person" do
+      create_match
+      create(:block, blocker: user, blocked: prospect.user)
+
+      post change_decision_swipes_path, params: { swipe_id: swipe.id, new_decision: "dislike" }
+
+      expect(response).to redirect_to(history_index_path)
+      expect(flash[:alert]).to eq("Swipe not found.")
+      expect(swipe.reload.liked).to be(true)
       expect(response.body).not_to include("Taylor")
     end
   end
