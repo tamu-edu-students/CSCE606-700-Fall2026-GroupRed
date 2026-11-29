@@ -1,6 +1,6 @@
 # ADR 0007: Pause profiles without deleting their data
 
-**Status:** Implemented for Discover; the swipe-history extension is tracked in #135.
+**Status:** Implemented for Discover and swipe history.
 
 ## Context
 
@@ -21,20 +21,15 @@ Pausing preserves the profile and its associated data. It does not change the ac
 - Discover selects prospects whose `paused` value is `false`.
 - The new-swipe action also rejects a paused target, including a directly submitted request.
 - Existing matches and conversations remain available, subject to their normal access checks.
-- Direct profile pages and swipe history do not currently filter profiles by their paused state.
-
-### Planned swipe-history behavior
-
-The team voted to hide paused profiles from other people's swipe history while paused and show them again after unpausing.
-
-Issue #135 tracks that change and a visible "Your profile is paused" note. These are follow-up work, not behavior already provided by the original pause implementation.
+- Swipe history hides paused profiles while paused and shows them again after unpausing.
+- The owner's profile page shows a visible "Your profile is paused" note while paused.
+- Direct profile pages do not currently filter profiles by their paused state.
 
 ## Consequences
 
 - Users can pause and resume without rebuilding their profile.
 - Existing matches and messages are retained.
 - Each listing must apply the intended visibility rule explicitly.
-- Documentation and live checks need updating when the swipe-history extension lands.
 
 ## References
 
