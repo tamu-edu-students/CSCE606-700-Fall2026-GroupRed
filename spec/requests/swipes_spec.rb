@@ -39,6 +39,23 @@ RSpec.describe "Swipes", type: :request do
     expect(swipe.reload.liked).to be(false)
   end
 
+  it "does not allow a user to swipe on someone they blocked" do
+    prospect = create(
+      :profile,
+      user: create(:user, date_of_birth: 26.years.ago.to_date),
+      gender: "Woman",
+      interested_in: "Men"
+    )
+    create(:block, blocker: user, blocked: prospect.user)
+
+    expect {
+      post swipes_path, params: { prospect_id: prospect.id, action_type: "like" }
+    }.not_to change(Swipe, :count)
+
+    expect(response).to redirect_to(swipes_path)
+    expect(flash[:alert]).to eq("That profile is unavailable.")
+  end
+
   it "shows swipe history" do
     prospect = create(
       :profile,
