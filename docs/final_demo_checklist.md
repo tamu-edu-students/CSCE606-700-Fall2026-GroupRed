@@ -38,9 +38,9 @@ Six features address this problem; we'll pick the best four for the demo
 | # | Protection | What we'll demonstrate | Owner | Result | Note |
 | --- | --- | --- | --- | --- | --- |
 | P1 | Accounts (Devise, 18+ check) | Signing up with an under-18 birth date is refused, and passwords are stored hashed | Colin | | |
-| P2 | Permissions (Pundit) | A regular user who opens `/admin`, or a conversation they aren't part of, is sent back | Colin | | |
+| P2 | Permissions (Pundit) | A regular user who opens `/admin`, or a conversation they aren't part of, is sent back, and every page sends a signed out visitor to sign in | Colin | | |
 | P3 | Blocking | After Peter blocks someone, neither of them can see the other's profile, and they disappear from Discover and Matches | Colin | | |
-| P4 | Bans | The admin bans a reported user, and that user can no longer sign in | Colin | | |
+| P4 | Bans | The admin bans a reported user, and that user can no longer sign in, and their profile can't be viewed | Colin | | |
 | P5 | Secrets in config vars | API keys and the master key live only in Heroku config vars | Jason | | |
 | P6 | Data sent to the AI | `CompanionService` never sends email or date of birth | Can | | |
 | P7 | Reporting | Report a message, admin sees it quoted on the dashboard | Colin | | |
