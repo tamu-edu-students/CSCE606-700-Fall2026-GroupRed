@@ -13,7 +13,7 @@ A dating web app where you never browse alone: every user gets an AI companion t
 
 ## Tech stack
 
-- Ruby 3.4.5, Rails 8.1
+- Ruby 3.4.12, Rails 8.1
 - PostgreSQL 16
 - Devise (authentication)
 - Anthropic API (AI companion), wrapped in `CompanionService`
@@ -28,7 +28,7 @@ Every page is server-rendered with plain HTML forms, so the app works with JavaS
 
 ```bash
 brew install rbenv ruby-build postgresql@16
-rbenv install 3.4.5
+rbenv install 3.4.12
 brew services start postgresql@16
 ```
 
