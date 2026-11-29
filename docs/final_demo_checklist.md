@@ -45,4 +45,5 @@ Six features address this problem; we'll pick the best four for the demo
 | P6 | Data sent to the AI | `CompanionService` never sends email or date of birth | Can | | |
 | P7 | Reporting | Report a message, admin sees it quoted on the dashboard | Colin | | |
 | P8 | HTTPS | Requires HTTPS | Colin | | |
+| P9 | S3 Photo storage | Profile photos are uploaded to S3 through Active Storage and shown through short lives signed links | Colin | | |
 

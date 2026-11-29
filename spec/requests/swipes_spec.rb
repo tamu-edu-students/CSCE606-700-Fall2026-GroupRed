@@ -536,7 +536,7 @@ end
       create_match
       create(:block, blocker: user, blocked: prospect.user)
 
-      post change_decision_swipes_path(swipe_id: swipe.id)
+      post change_decision_swipes_path, params: { swipe_id: swipe.id, new_decision: "dislike" }
 
       expect(response).to redirect_to(history_index_path)
       expect(flash[:alert]).to eq("Swipe not found.")
