@@ -97,4 +97,23 @@ describe "User sessions and authentication", type: :request do
       expect(response.body).not_to include("Sign out")
     end
   end
+
+  describe "banned users" do
+    before do
+      post user_session_path, params: {
+        user: {
+          email: user.email,
+          password: "password123"
+        }
+      }
+    end
+
+    it "signs out a user who is banned mid-session" do
+      user.update!(suspended_at: Time.current)
+
+      get edit_user_registration_path
+
+      expect(response).to redirect_to(new_user_session_path)
+    end
+  end
 end
