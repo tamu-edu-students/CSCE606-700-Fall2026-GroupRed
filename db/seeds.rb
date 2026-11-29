@@ -187,6 +187,7 @@ end
   [ "Peter Parker", "Ella Vator", false ],
   [ "Peter Parker", "Kara Zor-El", true ],
   [ "Peter Parker", "Cara Mel", true ],
+  [ "Ada Byte", "Peter Parker", true ],
   [ "Selina Kyle", "Peter Parker", true ],
   [ "Selina Kyle", "John Deere", false ],
   [ "Kara Zor-El", "Peter Parker", true ],

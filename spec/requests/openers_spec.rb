@@ -21,6 +21,26 @@ RSpec.describe "Openers", type: :request do
       expect(response.body).to include("Help me start")
     end
 
+    it "rejects a person I have blocked" do
+      user.blocks.create!(blocked: other_profile.user)
+      expect(CompanionService).not_to receive(:ask)
+
+      post match_openers_path(our_match)
+
+      expect(response).to redirect_to(matches_path)
+      expect(flash[:alert]).to eq(MatchConversation::NOT_AVAILABLE)
+    end
+
+    it "rejects a person who has blocked me" do
+      other_profile.user.blocks.create!(blocked: user)
+      expect(CompanionService).not_to receive(:ask)
+
+      post match_openers_path(our_match)
+
+      expect(response).to redirect_to(matches_path)
+      expect(flash[:alert]).to eq(MatchConversation::NOT_AVAILABLE)
+    end
+
     it "returns to the message form with opener ideas and anchored Use this links" do
       allow(CompanionService).to receive(:ask).and_return("What's your best loaf?\nSourdough or rye?")
 

@@ -10,6 +10,14 @@ RSpec.describe "Reports", type: :request do
     sign_in sam
   end
 
+  it "does not allowed signed out person to report" do
+    sign_out sam
+    expect {
+      post person_reports_path(alex), params: { report: { reason: "Rude messages." } }
+    }.to change(Report, :count).by(0)
+    expect(response).to redirect_to(new_user_session_path)
+  end
+
   it "creates a report with a reason" do
     expect {
       post person_reports_path(alex), params: { report: { reason: "Rude messages." } }
