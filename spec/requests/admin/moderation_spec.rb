@@ -136,6 +136,14 @@ RSpec.describe "Admin moderation", type: :request do
       expect(alex.reload).not_to be_suspended
     end
 
+    it "can't suspend anyone" do
+      patch suspend_admin_user_path(alex)
+
+      expect(response).to redirect_to(matches_path)
+      expect(flash[:alert]).to eq(ApplicationController::UNAUTHORIZED_ALERT)
+      expect(alex.reload).not_to be_suspended
+    end
+
     it "can't dismiss reports" do
       patch dismiss_admin_report_path(report)
 
