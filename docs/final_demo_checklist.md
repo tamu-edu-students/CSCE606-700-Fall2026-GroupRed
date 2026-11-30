@@ -1,6 +1,6 @@
 # Final Demo Checklist
 
-Requirements from the Presentation and Demonstration assignment, with what we'll show for each, who owns it, and the result of our team walkthrough on Nov 30 – Dec 1. Everyone tests against this list.
+Requirements from the Presentation and Demonstration assignment, with what we'll show for each, who owns it, and the result of our team walkthrough on Nov 30 – Dec 1. Everyone tests against this list. See the [demo script](demo_script.md) for the presentation order.
 
 **Walkthrough instructions**
 - Run the demo on the live app (https://wingmain-427a5124258b.herokuapp.com)
