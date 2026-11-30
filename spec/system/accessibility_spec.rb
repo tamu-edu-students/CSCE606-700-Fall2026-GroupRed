@@ -37,6 +37,16 @@ RSpec.describe "Page accessibility", type: :system do
     let!(:user) { create(:user, role: "admin") }
     let!(:profile) { create(:profile, user: user) }
     let!(:other_profile) { create(:profile) }
+    let!(:prospect_profile) do
+      create(
+        :profile,
+        display_name: "Taylor",
+        gender: "Woman",
+        interested_in: "Men",
+        age_min: 21,
+        age_max: 30
+      )
+    end
     let!(:match) { create(:match, profile_1: profile, profile_2: other_profile) }
     let!(:message) { create(:message, match: match, sender: profile) }
     let!(:swipe) { create(:swipe, swiper: profile, prospect: other_profile, liked: true) }
@@ -111,10 +121,13 @@ RSpec.describe "Page accessibility", type: :system do
       end
     end
 
-    it "has no axe violations on swipe pages" do
+    it "has no axe violations on swipe pages, including a visible prospect" do
+      visit swipes_path
+      expect(page).to have_content(prospect_profile.display_name)
+      Axe::DSL.send(:expect, page).to Axe::DSL.send(:be_axe_clean)
+
       aggregate_failures "swipe page accessibility" do
         [
-          swipes_path,
           history_index_path,
           confirm_undo_swipes_path,
           confirm_change_decision_swipes_path(swipe_id: swipe.id)
