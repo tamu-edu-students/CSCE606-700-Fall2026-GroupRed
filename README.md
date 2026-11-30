@@ -57,7 +57,8 @@ bundle exec cucumber    # acceptance tests
 bin/rubocop             # style
 ```
 
-The RSpec suite includes a JavaScript-enabled axe accessibility test. The
+The RSpec suite includes JavaScript-enabled axe accessibility checks for all
+browser-rendered pages. The
 `axe-core-capybara` gem is locked in `Gemfile.lock`, and CI installs Chrome
 automatically. For local system tests, install Google Chrome (or Chromium)
 using your operating system's package manager, then run:
