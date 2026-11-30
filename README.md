@@ -45,7 +45,7 @@ bin/rails server
 
 Open http://localhost:3000.
 
-**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
+**Demo logins** (local and production): any seeded profile, e.g. `peter.parker@wingmain.test`, password `password123`. Peter has matches with Kara Zor-El (with an unread message) and Selina Kyle. Ada Byte has already liked Peter, so liking her on Discover shows "It's a match!" (reseed to reset it). Paige Turner has reported a message, Chad Thundercode is banned, and Cara Mel is paused. Running the seeds again resets the demo accounts to this state without touching real sign-ups.
 
 **AI companion locally:** set `ANTHROPIC_API_KEY` to get real AI replies. Without it, the companion shows a friendly fallback message and everything else works. The test suites always remove this key, so tests never call the real API.
 
@@ -168,7 +168,7 @@ Returning users click **Sign in** in the header. When you're signed in, the head
 - Filled-in answers appear on your profile, other people's view of your profile, and swipe-history profile popups. Your companion also receives them for reactions, conversation starters, chat, and profile feedback.
 - **Get feedback** by clicking **What do you think?** on your profile; your companion gives honest tips on improving it.
 - **Delete it** with **Delete profile** and confirm on the next page. Your account stays, so you can create a new profile later.
-- **Pause it** with **Pause profile** on your profile page when you want a break. While paused, you're hidden from Discover, and your matches and conversations stay. Click **Unpause profile** to show up again.
+- **Pause it** with **Pause profile** on your profile page when you want a break. While paused, you're hidden from Discover, you're hidden from other people's swipe history, you will see "Your profile is paused" on the profile page, and your matches and conversations stay. Click **Unpause profile** to show up again.
 
 ## Swiping through profiles
 

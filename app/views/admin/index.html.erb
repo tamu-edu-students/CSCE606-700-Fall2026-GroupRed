@@ -5,7 +5,7 @@
 <section aria-labelledby="all-users-heading">
   <h2 id="all-users-heading">All Users</h2>
   <%= form_with url: admin_path, method: :get, local: true do |form| %>
-    <%= form.label :search, "Search users by name" %>
+    <%= form.label :search, "Search users by name or email" %>
     <%= form.text_field :search, value: params[:search] %>
     <%= form.submit "Search" %>
   <% end %>

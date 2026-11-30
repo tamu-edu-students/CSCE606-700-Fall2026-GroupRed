@@ -9,9 +9,22 @@ RSpec.describe "Matches", type: :request do
   before { sign_in user }
 
   describe "GET /index" do
+    let(:other_profile) { create(:profile, display_name: "Taylor") }
+    let!(:match) do
+      ids = [ profile.id, other_profile.id ].sort
+      create(:match, profile_1_id: ids[0], profile_2_id: ids[1])
+    end
     it "returns http success" do
       get matches_path
       expect(response).to have_http_status(:success)
+    end
+
+    it "sends a signed out visitor to sign in" do
+      sign_out user
+      get matches_path
+      expect(response).to redirect_to(new_user_session_path)
+      get match_path(match)
+      expect(response).to redirect_to(new_user_session_path)
     end
 
     it "does not show matches with suspended users" do
