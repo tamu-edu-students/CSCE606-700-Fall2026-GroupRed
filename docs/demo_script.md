@@ -1,24 +1,27 @@
 # Final Demo Script
 
-Script for the Presentation and Demonstration (Dec 9). It follows the [final demo checklist](final_demo_checklist.md) in order. Each step shows what to click and what to say, and the IDs in brackets (F1, Q3, P7…) match the checklist rows.
+Script for the demonstration video, due with the presentation video on Mon, Dec 7. It covers every row of the [final demo checklist](final_demo_checklist.md); the IDs in brackets (F1, Q3, P7…) match its rows.
 
-**Target length:** about 15 minutes. Check the assignment's time limit on Canvas and trim with the **Cut if short on time** notes.
+**Limit: under 8 minutes.** The timings below add up to about 7 minutes 30 seconds. To stay under:
+
+- Cut out every wait while editing, especially the 2–5 seconds each AI response takes.
+- Sign in and open every window before recording; never type a password on camera.
+- Read the lines below; don't add new ones. Each line is one or two sentences on purpose.
 
 ## Who presents
 
-Pick one option before recording:
+- **Option A, one driver:** one person drives the browser and narrates the whole video.
+- **Option B, section owners:** each owner records their part, and the editor joins the clips. Owners: Part 1 Can, Part 2 Can, Part 3 Zachary and Sugam, Part 4 Colin.
 
-- **Option A, one or two drivers:** Jason drives the browser for everything (a second person can take Part 3, Security). Section owners can record a short voice-over for their section, or skip it.
-- **Option B, section owners:** whoever owns a section in the checklist presents it, sharing their own screen. Switch presenters at each part heading.
-
-| Part | Checklist rows | Owner (Option B) | Time |
-| --- | --- | --- | --- |
-| Intro | — | Jason | 1 min |
-| 1. Meet Wingman | F1, F2, F5 | Can (or Zachary for F5) | 3 min |
-| 2. Keep the conversation going | F3, F4, F6 | Can, Colin | 3 min |
-| 3. UI/UX | Q1–Q5 | Zachary, Christopher, Sugam | 4 min |
-| 4. Security | P1–P9 | Colin, Jason | 3.5 min |
-| Wrap-up | — | Jason | 0.5 min |
+| Part | Checklist rows | Time |
+| --- | --- | --- |
+| Intro | — | 0:25 |
+| 1. Meet Wingman | F1, F2, F5 | 2:00 |
+| 2. Start and keep conversations going | F3, F4 | 1:30 |
+| 3. UI/UX | Q1–Q5 | 2:00 |
+| 4. Security | P1–P9 | 1:20 |
+| Wrap-up | — | 0:15 |
+| **Total** | | **7:30** |
 
 ## Before recording
 
@@ -26,154 +29,117 @@ Pick one option before recording:
    ```bash
    heroku run bin/rails db:seed -a wingmain
    ```
-   This resets Peter and Ada (so the live match works), Kara's unread message, Cara (paused), Chad (banned), and Paige's report on Mike.
-2. **AI daily limit:** each account gets 20 companion requests a day, and a full run uses about 5 of Peter's (chat, openers, reply suggestion, profile feedback, My week). Reseeding does not reset the count, so **do at most two full rehearsals as Peter on recording day.**
-3. **Only ban Mike in the real presentation.** Banning him resolves Paige's report, and reseeding unbans him but doesn't reopen the report, so it would be gone from **Open reports** next time. In rehearsals and the walkthrough, stop after showing the report (P7) and skip the **Ban** click (P4).
-4. **Open these windows**, all on `https://wingmain-427a5124258b.herokuapp.com`:
+   This resets Peter and Ada (so the live match works), Kara's unread message, Cara (paused), and Chad (banned).
+2. **AI daily limit:** each account gets 20 companion requests a day, and one full run uses about 4 of Peter's. Reseeding does not reset the count, so do at most two full runs as Peter on recording day.
+3. **Only ban Mike in the final take.** Banning him resolves Paige's report, and reseeding doesn't reopen it, so it would be missing from **Open reports** on the next take. In practice runs, show the report and skip the **Ban** click.
+4. **Open these windows**, all on `https://wingmain-427a5124258b.herokuapp.com`, before you start recording:
    - **Window 1 (Chrome):** signed in as `peter.parker@wingmain.test`.
-   - **Window 2 (Chrome private window):** signed out. Used for the admin and the security checks.
-   - Get the admin password with `heroku config:get ADMIN_PASSWORD -a wingmain`, or from the pinned Discord message. Don't show it on screen.
-5. Set the browser zoom to 125% so text is readable in the recording, and close unrelated tabs.
+   - **Window 2 (Chrome private window):** signed in as `admin@wingmain.test`. Get the admin password with `heroku config:get ADMIN_PASSWORD -a wingmain` or from the pinned Discord message; never show it on screen.
+   - **Window 3 (Chrome private window):** signed out, on the **Sign up** page.
+5. Browser zoom 125%, unrelated tabs closed, notifications off. Record at 1080p (at least 720p is required).
 
 Demo accounts (password `password123`, from the README):
 
 | Account | Used for |
 | --- | --- |
-| `peter.parker@wingmain.test` | Main user: Discover, Ada match, Kara conversation, profile feedback, My week |
+| `peter.parker@wingmain.test` | Main user: Discover, Ada match, Kara conversation, profile feedback |
 | `admin@wingmain.test` | Admin dashboard, report on Mike, ban |
 | `mike.rophone@wingmain.test` | Banned user who can't sign in (P4) |
 
 ---
 
-## Intro (1 min)
+## Intro (0:25)
 
-> "This is wingmAIn, a dating app where you never browse alone. Dating apps leave you swiping by yourself, and starting a conversation is the hardest part. So every user gets an AI companion, Wingman, that reacts to profiles, talks them through with you, and helps you start and keep conversations going, in an app that's built to be safe to use. It's a Rails 8 app on Heroku, built by our six-person team over four sprints."
+Show the home page in Window 1.
 
-Show the home page in Window 1 (signed in as Peter).
+> "This is wingmAIn, a dating app where you never browse alone. Swiping alone is lonely, and starting a conversation is the hardest part, so every user gets an AI companion, Wingman, that helps with both, in an app built to be safe."
 
-## Part 1: Meet Wingman (3 min)
+## Part 1: Meet Wingman (2:00)
 
 **F1: Companion reacts to profiles**
-1. Click **Discover**. Ada Byte's profile shows, with her photo and prompts.
-2. Point to **"Wingman says…"** under the profile.
+1. Click **Discover**. Ada Byte's profile shows with her photo, prompts and **"Wingman says…"**.
 
-> "Wingman gives a quick take on every profile, based on their bio, prompts and interests, so you get a second opinion before you swipe."
+> "Wingman gives a quick take on every profile from their bio, prompts and interests, so you get a second opinion before you swipe."
 
 **F2: Chat with the companion about a profile**
-3. In the box under the reaction, type `What should I ask her about first?` and click **Send**.
+2. Type `What should I ask her about first?` under the reaction and click **Send**.
 
-> "You can talk a profile through with Wingman before deciding. The conversation stays on the page."
+> "You can talk a profile through with Wingman before you decide."
 
 **F5: Mutual-preference matching**
-4. Click **Like**. **"It's a match!"** shows.
+3. Click **Like**. **"It's a match!"** shows. Click **Matches**.
 
-> "Discover only shows people who fit your preferences and whose preferences you fit: gender, who they're interested in, and age range, both ways. Ada had already liked Peter, so it's a match right away."
+> "Discover only shows people who fit your preferences and whose preferences you fit, both ways. Ada already liked Peter, so it's a match."
 
-5. Click **Matches**. Ada and Kara are listed with their photos.
+## Part 2: Start and keep conversations going (1:30)
 
-## Part 2: Keep the conversation going (3 min)
+**F3: Opener ideas and reply suggestions**
+1. Click **Message Ada Byte**, then **Help me start**. Click **Use this** on one idea, then **Send**.
 
-**F3: Opener ideas**
-1. On **Matches**, click **Message Ada Byte**. The conversation is empty.
-2. Click **Help me start**. Three opener ideas appear, based on her profile.
-3. Click **Use this** on one. It goes into the message box, the other ideas stay listed, and the page stays at the message box.
-4. Click **Send**.
+> "The first message is the hardest. Wingman writes three openers from her profile; you pick one, edit it, and you send it. Nothing is sent automatically."
 
-> "The hardest part is the first message. Wingman writes three openers from her profile. You pick one, edit it if you want, and you're the one who sends it. Nothing is sent automatically."
+2. Point to **Conversations (1)** in the header. Open Kara's conversation and click **Suggest a reply**.
 
-**F3: Reply suggestions**
-5. Point to the header: **Conversations (1)**. Click it, then **Open conversation** with Kara. The unread count clears.
-6. Click **Suggest a reply**. A draft appears in the box based on the last 10 messages and Kara's profile.
-
-> "To keep a conversation going, Wingman drafts a reply from the recent messages. It's an editable draft, so the user stays in control."
+> "To keep a conversation going, Wingman drafts a reply from the recent messages, as an editable draft."
 
 **F4: Profile feedback**
-7. Click **Account → Profile**, then **What do you think?** The full feedback shows.
+3. Click **Account → Profile**, then **What do you think?**
 
-> "Wingman also gives honest tips on your own profile, so you get more matches."
+> "And it gives honest tips on your own profile, so you get more matches."
 
-**F6: Your own companion** (*Cut if short on time*)
-8. Click **Companion**. Show **My week**: new matches, likes and unread conversations from the last 7 days.
-9. Optional: click **Customize Wingman** to show the name and personality settings (don't save).
-
-> "Each user's companion is their own. They can rename it and change its personality, and it keeps up with their week."
-
-## Part 3: UI/UX (4 min)
+## Part 3: UI/UX (2:00)
 
 **Q3: Navigation**
-1. Point to the header: **Discover**, **Matches**, **Companion**, **Conversations** with the unread count, and the **Account** menu (open it: Profile, Blocked people, My reports, Account settings).
-2. In the address bar, go to `/admin` as Peter. He's sent back with "You are not authorized to perform this action."
+1. Open the **Account** menu, then go to `/admin` in the address bar. Peter is sent back with "You are not authorized to perform this action."
 
-> "Every page has the same header. If you open something you're not allowed to see, you're sent back with a clear message instead of an error page."
+> "Every page shares the same header, and pages you can't open send you back with a clear message, not an error page."
 
 **Q1: Accessibility**
-3. Click in the address bar, then press **Tab** repeatedly: the **Skip to main content** link appears first, then focus moves visibly through the header and the page. Press **Enter** on **Discover**.
-4. Optional: show `spec/system/accessibility_spec.rb` or the green CI run.
+2. Click the address bar and press **Tab**: **Skip to main content** appears, then focus moves visibly through the page. Press **Enter** on **Discover**.
 
-> "Every page works by keyboard with a visible focus outline, photos require alt text, and an automated axe accessibility check runs on every page in CI."
+> "Everything works by keyboard with a visible focus outline, photos require alt text, and an automated axe accessibility check runs on every page in CI."
 
 **Q2: Responsive design**
-5. Open DevTools (**Cmd+Option+I**) and turn on the device toolbar (**Cmd+Shift+M**). Choose **iPhone**, then **iPad**, and show Discover and a conversation.
+3. Open DevTools (**Cmd+Option+I**), turn on the device toolbar (**Cmd+Shift+M**), and pick **iPhone**, then **iPad**, on Discover.
 
 > "The layout adapts from phone to tablet to desktop."
 
-**Q4: Performance** (*Cut if short on time*)
-6. Click between **Discover**, **Matches** and **Conversations**; each loads quickly.
+**Q4: Performance** (say it while clicking **Matches** and **Conversations**)
 
-> "Pages are server-rendered and load quickly. We removed an N+1 query on Matches, save the companion's reactions so they aren't requested again, and every AI call has a 10-second timeout with a friendly fallback."
+> "Pages are server-rendered and load fast; we removed an N+1 query on Matches, and every AI call has a 10-second timeout with a fallback."
 
 **Q5: Works with JavaScript disabled**
-7. In DevTools, press **Cmd+Shift+P**, type `Disable JavaScript`, and press **Enter**. Reload.
-8. Go to **Discover** and click **Pass** or **Like**; open a conversation and send a message.
-9. On a profile in **Matches**, click **View profile**, then **Block**: a confirmation page with **Cancel** shows. Click **Cancel**.
-10. Re-enable JavaScript (**Cmd+Shift+P** → `Enable JavaScript`) and close DevTools.
+4. In DevTools press **Cmd+Shift+P**, type `Disable JavaScript`, press **Enter**, and reload. Send a message in Kara's conversation, then open Selina's profile from **Matches** and click **Block**: a confirmation page with **Cancel** shows. Click **Cancel**, then re-enable JavaScript.
 
-> "Everything works without JavaScript: plain forms and server-rendered pages. Even confirmations like Block, Delete and Unmatch are real pages, not browser pop-ups."
+> "Everything works without JavaScript. Even confirmations for Block, Delete and Unmatch are real pages, not browser pop-ups."
 
-## Part 4: Security (3.5 min)
+## Part 4: Security (1:20)
 
 **P8: HTTPS**
-1. In the address bar, type `http://wingmain-427a5124258b.herokuapp.com`. It redirects to `https://`, and the padlock shows.
+1. Type `http://wingmain-427a5124258b.herokuapp.com` in the address bar; it redirects to `https://`.
 
-> "Every request is forced onto HTTPS, and cookies are secure."
+**P1 and P2: Accounts and permissions**
+2. In Window 3, enter a birth date under 18 on **Sign up**; it's refused. Then go to `/matches`; it sends you to **Sign in**.
 
-**P1: Accounts**
-2. In Window 2 (signed out), click **Sign up** and enter a birth date under 18. It's refused with an error.
+> "Every request is forced onto HTTPS. Accounts use Devise with hashed passwords and an 18-and-over check, every page requires signing in, and Pundit checks you're allowed to see each conversation and admin page."
 
-> "Accounts use Devise, passwords are stored hashed, and you have to be 18 or older."
+**P7 and P4: Reporting and bans**
+3. In Window 2, open **Account → Admin**: Paige's report on Mike shows with his message quoted. Click **Ban Mike Rophone** (final take only). In Window 3, try to sign in as `mike.rophone@wingmain.test`; he can't.
 
-**P2: Permissions**
-3. Still signed out, go to `/matches`. You're sent to **Sign in**.
+> "Users can report a profile, a message or a companion reply, and admins see it quoted. A banned user can't sign in and disappears from Discover, Matches and conversations."
 
-> "Every page requires signing in, and Pundit policies check that you're allowed to see each conversation, message and admin page; you saw that earlier with /admin."
+**P3, P5, P6, P9** (say over the admin page)
 
-**P7: Reporting**
-4. In Window 2, sign in as `admin@wingmain.test` and open **Account → Admin**. Paige's report on Mike Rophone shows, with his message quoted.
+> "Blocking works both ways. API keys and the master key live only in Heroku config vars, never in the repo. The AI never receives email or date of birth. And photos sit in a private S3 bucket, shown through signed links that expire after five minutes."
 
-> "Users can report a profile, a message, or a companion reply. Admins see the reported message quoted."
+## Wrap-up (0:15)
 
-**P4: Bans**
-5. Click **Ban Mike Rophone** (presentation only; skip in rehearsals). Then sign out, and try to sign in as `mike.rophone@wingmain.test`. He can't.
-
-> "A banned user can't sign in, and disappears from Discover, Matches and conversations."
-
-**P3: Blocking** (*Cut if short on time*)
-6. Back in Window 1 as Peter, open Selina from **Matches**, click **Block Selina Kyle**, and confirm. Selina is gone from Matches. Unblock her from **Account → Blocked people**.
-
-> "Blocking works both ways: neither person can see the other or message them."
-
-**P5: Secrets, P6: Data sent to the AI, P9: Photos on S3** (say these over a slide or the README)
-
-> "API keys, the database URL and the Rails master key live only in Heroku config vars, never in the repo. The companion is sent display names, bios, prompts and interests, never email or date of birth. Photos are stored in a private S3 bucket and shown through short-lived signed links, with required alt text."
-
-## Wrap-up (30 sec)
-
-> "To recap: Wingman reacts to profiles, helps you talk them through, writes openers and replies, and coaches your profile, inside an app that's accessible, works without JavaScript, and protects its users. Every change was test-driven with RSpec and Cucumber at over 90% coverage, and deployed to Heroku through CI. Thanks!"
+> "wingmAIn: an AI wingman for profiles, openers and replies, in an app that's accessible, works without JavaScript, and protects its users. Thanks for watching."
 
 ## After recording
 
+- Watch the whole video once at full screen: under 8:00, every checklist row shown or said, no passwords or config values on screen.
 - Reseed the live site so the demo accounts are clean for grading:
   ```bash
   heroku run bin/rails db:seed -a wingmain
   ```
-- The reseed pardons Mike; his report stays resolved, which is fine once the presentation is done.
